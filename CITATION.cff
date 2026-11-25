@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this code or dataset, please cite the article below."
+title: "vulnpred: predicting exploitation of network vulnerabilities"
+version: "1.0.0"
+date-released: "2026-11-25"
+license: MIT
+repository-code: "https://github.com/ksagindykov/vulnpred"
+authors:
+  - family-names: Zharkimbekova
+    given-names: Aizhan T.
+    orcid: "https://orcid.org/0000-0001-7053-2844"
+    affiliation: "L.N. Gumilyov Eurasian National University"
+  - family-names: Shegetaeva
+    given-names: Aizhan
+    orcid: "https://orcid.org/0000-0002-9212-251X"
+    affiliation: "Abylkas Saginov Karaganda Technical University"
+  - family-names: Sagindykov
+    given-names: Kakim
+    orcid: "https://orcid.org/0000-0003-3315-798X"
+    affiliation: "L.N. Gumilyov Eurasian National University"
+keywords:
+  - vulnerability prioritization
+  - exploit prediction
+  - CVSS
+  - EPSS
+  - known exploited vulnerabilities
+  - National Vulnerability Database
+preferred-citation:
+  type: article
+  title: "Predicting Exploitation of Network Vulnerabilities: An Open Multi-Factor Model, Comparison with EPSS, and Leakage in NVD Data"
+  journal: "Future Internet"
+  year: 2027
+  authors:
+    - family-names: Zharkimbekova
+      given-names: Aizhan T.
+    - family-names: Shegetaeva
+      given-names: Aizhan
+    - family-names: Sagindykov
+      given-names: Kakim

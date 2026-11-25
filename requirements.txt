@@ -1,0 +1,10 @@
+# Versions used in the article (Python 3.13, Google Colab, November 2026)
+pandas==2.2.3
+numpy==2.4.6
+scipy==1.16.3
+scikit-learn==1.6.1
+lightgbm==4.6.0
+shap==0.54.1
+matplotlib>=3.8
+requests>=2.31
+pyarrow>=14.0

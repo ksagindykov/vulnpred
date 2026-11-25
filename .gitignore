@@ -1,0 +1,13 @@
+# Data and results are archived on Zenodo, not in git
+data/
+results/
+*.zip
+*.parquet
+*.csv.gz
+# Secrets
+.env
+*.key
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
