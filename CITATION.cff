@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this code or dataset, please cite the article below."
 title: "vulnpred: predicting exploitation of network vulnerabilities"
-version: "1.0.0"
-date-released: "2026-11-25"
+version: "1.0.1"
+date-released: "2026-11-26"
 license: MIT
 repository-code: "https://github.com/ksagindykov/vulnpred"
 authors:
@@ -14,6 +14,14 @@ authors:
     given-names: Aizhan
     orcid: "https://orcid.org/0000-0002-9212-251X"
     affiliation: "Abylkas Saginov Karaganda Technical University"
+  - family-names: Yurchenko
+    given-names: Vladislav V.
+    orcid: "https://orcid.org/0000-0002-4979-0774"
+    affiliation: "Abylkas Saginov Karaganda Technical University"
+  - family-names: Zhumageldi
+    given-names: Serik Zh.
+    orcid: "https://orcid.org/0009-0001-4535-5943"
+    affiliation: "Information Security Committee, Ministry of Artificial Intelligence and Digital Development of the Republic of Kazakhstan"
   - family-names: Sagindykov
     given-names: Kakim
     orcid: "https://orcid.org/0000-0003-3315-798X"
@@ -35,5 +43,9 @@ preferred-citation:
       given-names: Aizhan T.
     - family-names: Shegetaeva
       given-names: Aizhan
+    - family-names: Yurchenko
+      given-names: Vladislav V.
+    - family-names: Zhumageldi
+      given-names: Serik Zh.
     - family-names: Sagindykov
       given-names: Kakim

@@ -2,7 +2,7 @@
 
 Code and data for the article:
 
-> Zharkimbekova, A.T.; Shegetaeva, A.; Sagindykov, K. *Predicting Exploitation of Network Vulnerabilities: An Open Multi-Factor Model, Comparison with EPSS, and Leakage in NVD Data.* Future Internet, 2027 (submitted).
+> Zharkimbekova, A.T.; Shegetaeva, A.; Yurchenko, V.V.; Zhumageldi, S.Zh.; Sagindykov, K. *Predicting Exploitation of Network Vulnerabilities: An Open Multi-Factor Model, Comparison with EPSS, and Leakage in NVD Data.* Future Internet, 2027 (submitted).
 
 The pipeline builds a dataset of network-exploitable CVEs (CVSS v3 attack vector Network, published 2018–2025) from public sources, trains models that predict real-world exploitation at disclosure time, and compares them with CVSS and EPSS under a strict temporal split. It also measures two leakage channels in NVD-based datasets.
 
@@ -62,7 +62,7 @@ python analyze_extra.py --data data/processed/dataset.parquet --out results/extr
 
 A full Scheme A run takes about 61 minutes on a standard Google Colab CPU instance.
 
-To rebuild the dataset exactly as in the article without re-downloading, unpack the archived raw snapshot from the Zenodo record into `data/raw/` and run steps 2–4. Live sources change daily, so a fresh download gives a slightly different dataset.
+To rebuild the dataset exactly as in the article without re-downloading, unpack the archived raw snapshot from the Zenodo dataset record (https://doi.org/10.5281/zenodo.24536801) into `data/raw/` and run steps 2–4. Live sources change daily, so a fresh download gives a slightly different dataset.
 
 ### Outputs
 
@@ -93,7 +93,7 @@ python build_dataset.py --data-dir /tmp/vp build --snapshot-date 2026-11-25
 
 ## Citation
 
-If you use this code or dataset, please cite the article (see `CITATION.cff`). The Zenodo DOI of the archived release is: *[DOI]*.
+If you use this code or dataset, please cite the article (see `CITATION.cff`). Code archive (all versions): https://doi.org/10.5281/zenodo.24535776. Dataset and raw snapshot: https://doi.org/10.5281/zenodo.24536801.
 
 ## Licence
 
