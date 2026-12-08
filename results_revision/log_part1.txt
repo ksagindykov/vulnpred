@@ -1,0 +1,117 @@
+04:10:58 train 71318 (506 pos), val 21730 (122 pos), test 27610 (122 pos)
+04:11:25 E1: hybrid vs structured LightGBM, 5 seeds
+04:12:41   seed 42 done
+04:13:59   seed 43 done
+04:15:11   seed 44 done
+04:16:25   seed 45 done
+04:17:37   seed 46 done
+
+=== E1: hybrid vs structured, per-seed summary ===
+       val PR-AUC         test PR-AUC         test ROC-AUC         test R@1000          trees         
+             mean     std        mean     std         mean     std        mean     std   mean      std
+model                                                                                                 
+all        0.1174  0.0018      0.1049  0.0085       0.9337  0.0033      0.5279  0.0221  916.6  70.8258
+struct     0.1191  0.0169      0.1067  0.0199       0.9262  0.0040      0.4918  0.0130  255.0  65.5095
+
+=== E1: per-seed values ===
+ seed  model  trees  train_s  val PR-AUC  test PR-AUC  test ROC-AUC  test R@1000
+   42 struct    200  17.2993      0.1066       0.1303        0.9284       0.4754
+   42    all    897  51.1587      0.1167       0.1023        0.9296       0.5410
+   43 struct    365  16.7693      0.1137       0.0771        0.9210       0.5000
+   43    all    883  52.5318      0.1147       0.1085        0.9359       0.5246
+   44 struct    261  16.4773      0.1207       0.1053        0.9233       0.5082
+   44    all    987  47.9642      0.1190       0.1020        0.9321       0.4918
+   45 struct    233  16.4916      0.1474       0.1181        0.9274       0.4918
+   45    all    990  49.1094      0.1176       0.0945        0.9330       0.5328
+   46 struct    216  17.2761      0.1069       0.1028        0.9308       0.4836
+   46    all    826  46.9977      0.1189       0.1172        0.9380       0.5492
+
+=== E1: seed differences (hybrid - structured) ===
+split  mean Δ over seeds   sd Δ  seeds with hybrid better  n seeds
+  val            -0.0017 0.0168                         3        5
+ test            -0.0018 0.0251                         2        5
+
+=== E1: paired bootstrap tests ===
+                                 comparison split  ΔPR-AUC        Δ 95% CI  p-value
+              hybrid − structured (seed 42)   val   0.0100 [-0.032; 0.061]    0.682
+              hybrid − structured (seed 42)  test  -0.0281 [-0.075; 0.017]    0.282
+hybrid − structured (rank-average of seeds)   val  -0.0028 [-0.056; 0.048]    0.910
+hybrid − structured (rank-average of seeds)  test   0.0007 [-0.044; 0.043]    0.972
+
+=== Models on test year ===
+                trees/epochs  ROC-AUC  PR-AUC   PR-AUC 95% CI  P@100  P@500  R@1000
+model                                                                              
+LightGBM struct          200   0.9284  0.1303  [0.077; 0.194]   0.22  0.082  0.4754
+LightGBM all             897   0.9296  0.1023  [0.064; 0.156]   0.18  0.094  0.5410
+CVSS base score                0.7661  0.0116  [0.009; 0.015]   0.03  0.008  0.0984
+
+=== Models on validation year ===
+                 ROC-AUC  PR-AUC
+model                           
+LightGBM struct   0.8993  0.1066
+LightGBM all      0.9013  0.1167
+04:19:09 E4: deployment cost
+
+=== E4: deployment cost ===
+model                                        LightGBM all  LightGBM struct
+trees                                              897.00           200.00
+n features                                         243.00           143.00
+training time, s                                    51.20            17.30
+feature encoders fit, s                             18.10            18.10
+model size, KB                                    3171.70           699.80
+feature encoders size, KB (TF-IDF+SVD+maps)      24991.80         24991.80
+single CVE latency median, ms                       25.20            24.18
+single CVE latency p95, ms                          35.78            35.82
+batch n                                          27610.00         27610.00
+batch features, s                                   13.98            13.80
+batch scoring, s                                     3.52             0.46
+batch throughput, CVE/s                           1578.00          1936.00
+batch peak memory (Python heap), MB                103.50           103.10
+process max RSS, MB                               1988.00          1988.00
+04:19:57 E5: complementarity with EPSS (day +1)
+
+=== E5: fusion with EPSS ===
+                              ROC-AUC  PR-AUC   PR-AUC 95% CI  P@100  P@500  R@1000
+model                                                                              
+EPSS (day +1)                  0.6346  0.1363  [0.073; 0.220]   0.21  0.056  0.3125
+LightGBM hybrid                0.9341  0.1181  [0.079; 0.183]   0.19  0.094  0.5893
+LightGBM structured            0.9271  0.1464  [0.089; 0.227]   0.22  0.080  0.5000
+Rank mean (hybrid, EPSS)       0.8714  0.2217  [0.149; 0.302]   0.28  0.074  0.3929
+Rank max (hybrid, EPSS)        0.9036  0.1583  [0.100; 0.244]   0.27  0.094  0.5089
+Rank mean (structured, EPSS)   0.8532  0.1841  [0.119; 0.262]   0.19  0.070  0.3571
+
+=== E5: fusion tests ===
+                                comparison  ΔPR-AUC        Δ 95% CI  p-value
+Rank mean (hybrid, EPSS) − LightGBM hybrid   0.1036  [0.039; 0.162]    0.001
+  Rank mean (hybrid, EPSS) − EPSS (day +1)   0.0855  [0.030; 0.130]    0.004
+ Rank max (hybrid, EPSS) − LightGBM hybrid   0.0402 [-0.004; 0.096]    0.076
+   Rank max (hybrid, EPSS) − EPSS (day +1)   0.0221 [-0.018; 0.067]    0.242
+
+=== E5: top-k overlap ===
+   k  overlap of top-k  Jaccard  KEV in model top-k  KEV in EPSS top-k  KEV in both  KEV only model  KEV only EPSS  KEV in union  KEV total
+  50                 7    0.075                  13                 20            7               6             13            26        112
+ 100                10    0.053                  19                 21           10               9             11            30        112
+ 500               124    0.142                  47                 28           22              25              6            53        112
+1000               193    0.107                  66                 35           30              36              5            71        112
+04:21:44 E6: 2024 NVD backlog
+
+=== E6: backlog ===
+            subset     n  KEV  share without CPE, %  share CVSS from NVD, %  share with EPSS day +1, %  model PR-AUC  model ROC-AUC  CVSS PR-AUC  prevalence, %  model PR-AUC / prevalence
+     all test CVEs 27610  122                  22.6                    54.7                       88.0        0.1023         0.9296       0.0116         0.4419                    23.1404
+          with CPE 21370  122                   0.0                    70.7                       85.5        0.1034         0.9180       0.0151         0.5709                    18.1040
+       without CPE  6240    0                 100.0                     0.0                       96.7           NaN            NaN          NaN            NaN                        NaN
+     CVSS from NVD 15106   99                   0.0                   100.0                       82.2        0.0891         0.9175       0.0193         0.6554                    13.6005
+CVSS from CNA only 12504   23                  49.9                     0.0                       95.0        0.1884         0.9545       0.0037         0.1839                   102.4312
+           2024 Q1  6401   26                   7.6                    72.3                       64.0        0.1509         0.9316       0.0123         0.4062                    37.1391
+           2024 Q2  7610   25                  27.5                    44.3                       93.6        0.1186         0.9431       0.0146         0.3285                    36.1090
+           2024 Q3  5908   38                  14.5                    65.3                       93.0        0.1524         0.9263       0.0136         0.6432                    23.6967
+           2024 Q4  7691   33                  36.5                    42.2                       98.6        0.0563         0.9164       0.0118         0.4291                    13.1199
+
+=== All paired bootstrap tests ===
+                                 comparison split  ΔPR-AUC        Δ 95% CI  p-value
+              hybrid − structured (seed 42)   val   0.0100 [-0.032; 0.061]    0.682
+              hybrid − structured (seed 42)  test  -0.0281 [-0.075; 0.017]    0.282
+hybrid − structured (rank-average of seeds)   val  -0.0028 [-0.056; 0.048]    0.910
+hybrid − structured (rank-average of seeds)  test   0.0007 [-0.044; 0.043]    0.972
+
+Results: /content/results/revision  (10.8 min)

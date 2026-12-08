@@ -1,0 +1,77 @@
+04:27:10 train 71318 (506 pos), val 21730 (122 pos), test 27610 (122 pos)
+04:27:39 E1: hybrid vs structured LightGBM, 5 seeds
+04:28:54   seed 42 done
+
+=== E1: hybrid vs structured, per-seed summary ===
+       val PR-AUC     test PR-AUC     test ROC-AUC     test R@1000      trees    
+             mean std        mean std         mean std        mean std   mean std
+model                                                                            
+all        0.1167 NaN      0.1023 NaN       0.9296 NaN      0.5410 NaN  897.0 NaN
+struct     0.1066 NaN      0.1303 NaN       0.9284 NaN      0.4754 NaN  200.0 NaN
+
+=== E1: per-seed values ===
+ seed  model  trees  train_s  val PR-AUC  test PR-AUC  test ROC-AUC  test R@1000
+   42 struct    200  17.1002      0.1066       0.1303        0.9284       0.4754
+   42    all    897  50.2051      0.1167       0.1023        0.9296       0.5410
+
+=== E1: seed differences (hybrid - structured) ===
+split  mean Δ over seeds  sd Δ  seeds with hybrid better  n seeds
+  val             0.0100   NaN                         1        1
+ test            -0.0281   NaN                         0        1
+
+=== E1: paired bootstrap tests ===
+                                 comparison split  ΔPR-AUC        Δ 95% CI  p-value
+              hybrid − structured (seed 42)   val   0.0100 [-0.032; 0.061]    0.682
+              hybrid − structured (seed 42)  test  -0.0281 [-0.075; 0.017]    0.282
+hybrid − structured (rank-average of seeds)   val   0.0100 [-0.032; 0.061]    0.682
+hybrid − structured (rank-average of seeds)  test  -0.0281 [-0.075; 0.017]    0.282
+04:30:00 E2: XGBoost and CatBoost
+04:30:37   XGBoost struct: trees 398, test PR-AUC 0.0986
+04:32:06   XGBoost all: trees 408, test PR-AUC 0.1146
+04:32:43   CatBoost struct: trees 394, test PR-AUC 0.1199
+04:34:09   CatBoost all: trees 591, test PR-AUC 0.1080
+
+=== E2: paired tests so far ===
+                                 comparison split  ΔPR-AUC        Δ 95% CI  p-value
+              hybrid − structured (seed 42)   val   0.0100 [-0.032; 0.061]    0.682
+              hybrid − structured (seed 42)  test  -0.0281 [-0.075; 0.017]    0.282
+hybrid − structured (rank-average of seeds)   val   0.0100 [-0.032; 0.061]    0.682
+hybrid − structured (rank-average of seeds)  test  -0.0281 [-0.075; 0.017]    0.282
+           XGBoost struct − LightGBM struct  test  -0.0317 [-0.063; 0.006]    0.106
+                 XGBoost all − LightGBM all  test   0.0124 [-0.006; 0.032]    0.186
+          CatBoost struct − LightGBM struct  test  -0.0105 [-0.046; 0.032]    0.672
+                CatBoost all − LightGBM all  test   0.0058 [-0.015; 0.027]    0.580
+
+=== Models on test year ===
+                trees/epochs  ROC-AUC  PR-AUC   PR-AUC 95% CI  P@100  P@500  R@1000
+model                                                                              
+LightGBM struct          200   0.9284  0.1303  [0.077; 0.194]   0.22  0.082  0.4754
+LightGBM all             897   0.9296  0.1023  [0.064; 0.156]   0.18  0.094  0.5410
+XGBoost struct           398   0.9283  0.0986  [0.063; 0.161]   0.16  0.090  0.5328
+XGBoost all              408   0.9399  0.1146  [0.074; 0.173]   0.20  0.088  0.5328
+CatBoost struct          394   0.9248  0.1199  [0.073; 0.188]   0.17  0.094  0.5164
+CatBoost all             591   0.9341  0.1080  [0.069; 0.165]   0.18  0.110  0.5164
+CVSS base score                0.7661  0.0116  [0.009; 0.015]   0.03  0.008  0.0984
+
+=== Models on validation year ===
+                 ROC-AUC  PR-AUC
+model                           
+LightGBM struct   0.8993  0.1066
+LightGBM all      0.9013  0.1167
+XGBoost struct    0.8990  0.1122
+XGBoost all       0.9022  0.1217
+CatBoost struct   0.8989  0.1468
+CatBoost all      0.9050  0.1434
+
+=== All paired bootstrap tests ===
+                                 comparison split  ΔPR-AUC        Δ 95% CI  p-value
+              hybrid − structured (seed 42)   val   0.0100 [-0.032; 0.061]    0.682
+              hybrid − structured (seed 42)  test  -0.0281 [-0.075; 0.017]    0.282
+hybrid − structured (rank-average of seeds)   val   0.0100 [-0.032; 0.061]    0.682
+hybrid − structured (rank-average of seeds)  test  -0.0281 [-0.075; 0.017]    0.282
+           XGBoost struct − LightGBM struct  test  -0.0317 [-0.063; 0.006]    0.106
+                 XGBoost all − LightGBM all  test   0.0124 [-0.006; 0.032]    0.186
+          CatBoost struct − LightGBM struct  test  -0.0105 [-0.046; 0.032]    0.672
+                CatBoost all − LightGBM all  test   0.0058 [-0.015; 0.027]    0.580
+
+Results: /content/results/revision_e2  (9.2 min)

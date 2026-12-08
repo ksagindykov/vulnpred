@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this code or dataset, please cite the article below."
 title: "vulnpred: predicting exploitation of network vulnerabilities"
-version: "1.0.1"
-date-released: "2026-11-26"
+version: "1.1.0"
+date-released: "2026-12-08"
 license: MIT
 repository-code: "https://github.com/ksagindykov/vulnpred"
 authors:

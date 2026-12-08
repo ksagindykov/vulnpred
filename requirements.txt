@@ -8,3 +8,7 @@ shap==0.54.1
 matplotlib>=3.8
 requests>=2.31
 pyarrow>=14.0
+# Additional experiments of the revised manuscript (revision_experiments.py)
+xgboost
+catboost
+sentence-transformers

@@ -15,6 +15,7 @@ The pipeline builds a dataset of network-exploitable CVEs (CVSS v3 attack vector
 | `build_dataset.py` | Downloads raw sources (`download`) and builds the dataset offline (`build`) |
 | `train_models.py` | Trains all models and writes metrics, significance tests, ablation, seed stability and figures |
 | `analyze_extra.py` | Additional analyses: top features, SVD terms, case studies, EPSS distribution, NVD coverage, CPE-subset robustness |
+| `revision_experiments.py` | Experiments added in the revision: hybrid vs. structured over seeds, XGBoost, CatBoost, MLP, transformer embeddings, rank fusion with EPSS, NVD-backlog breakdown, deployment cost |
 | `scripts/make_manifest.py` | Writes SHA-256 checksums of the raw snapshot files |
 | `tests/make_fixtures.py` | Synthetic fixtures for an offline smoke test |
 | `requirements.txt` | Python dependencies (versions used in the article) |
@@ -63,6 +64,15 @@ python analyze_extra.py --data data/processed/dataset.parquet --out results/extr
 A full Scheme A run takes about 61 minutes on a standard Google Colab CPU instance.
 
 To rebuild the dataset exactly as in the article without re-downloading, unpack the archived raw snapshot from the Zenodo dataset record (https://doi.org/10.5281/zenodo.24536801) into `data/raw/` and run steps 2–4. Live sources change daily, so a fresh download gives a slightly different dataset.
+
+```bash
+# 5. Experiments added in the revised manuscript (run in parts; outputs are printed after each part)
+python revision_experiments.py --data data/processed/dataset.parquet --out results/revision --stages 1456
+python revision_experiments.py --data data/processed/dataset.parquet --out results/revision_e2 --stages 2
+python revision_experiments.py --data data/processed/dataset.parquet --out results/revision_e3 --stages 3 --st-train-neg 15000
+```
+
+The article's revision ran these on a Google Colab CPU instance (parts 1–3: 11, 9 and 52 minutes). Without a GPU, `--st-train-neg 15000` trains the embedding models on all positives and 15,000 random negatives; with a GPU it can be omitted.
 
 ### Outputs
 

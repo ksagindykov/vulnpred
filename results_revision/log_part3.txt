@@ -1,0 +1,75 @@
+06:40:29 train 71318 (506 pos), val 21730 (122 pos), test 27610 (122 pos)
+06:41:00 E1: hybrid vs structured LightGBM, 5 seeds
+06:42:13   seed 42 done
+
+=== E1: hybrid vs structured, per-seed summary ===
+       val PR-AUC     test PR-AUC     test ROC-AUC     test R@1000      trees    
+             mean std        mean std         mean std        mean std   mean std
+model                                                                            
+all        0.1167 NaN      0.1023 NaN       0.9296 NaN      0.5410 NaN  897.0 NaN
+struct     0.1066 NaN      0.1303 NaN       0.9284 NaN      0.4754 NaN  200.0 NaN
+
+=== E1: per-seed values ===
+ seed  model  trees  train_s  val PR-AUC  test PR-AUC  test ROC-AUC  test R@1000
+   42 struct    200  16.8286      0.1066       0.1303        0.9284       0.4754
+   42    all    897  49.2095      0.1167       0.1023        0.9296       0.5410
+
+=== E1: seed differences (hybrid - structured) ===
+split  mean Δ over seeds  sd Δ  seeds with hybrid better  n seeds
+  val             0.0100   NaN                         1        1
+ test            -0.0281   NaN                         0        1
+
+=== E1: paired bootstrap tests ===
+                                 comparison split  ΔPR-AUC        Δ 95% CI  p-value
+              hybrid − structured (seed 42)   val   0.0100 [-0.032; 0.061]    0.682
+              hybrid − structured (seed 42)  test  -0.0281 [-0.075; 0.017]    0.282
+hybrid − structured (rank-average of seeds)   val   0.0100 [-0.032; 0.061]    0.682
+hybrid − structured (rank-average of seeds)  test  -0.0281 [-0.075; 0.017]    0.282
+06:43:19 E3: MLP on the same features
+06:45:40 TensorFlow version 2.21.0 available.
+06:45:40 JAX version 0.11.1 available.
+06:45:42 E3: transformer embeddings (sentence-transformers/all-MiniLM-L6-v2)
+06:45:42   device: cpu, max tokens 128
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+06:45:42 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 4933.35it/s]
+06:45:44   embedding models: training subsample 15506 CVEs (all 506 positives)
+06:45:44   encoding te: 27610 descriptions
+Batches: 100%|██████████| 216/216 [19:09<00:00,  5.32s/it]
+07:04:54   encoding va: 21730 descriptions
+Batches: 100%|██████████| 170/170 [14:14<00:00,  5.03s/it]
+07:19:09   encoding tr: 15506 descriptions
+Batches: 100%|██████████| 122/122 [10:35<00:00,  5.21s/it]
+
+=== Models on test year ===
+                                            trees/epochs  ROC-AUC  PR-AUC   PR-AUC 95% CI  P@100  P@500  R@1000
+model                                                                                                          
+LightGBM struct                                      200   0.9284  0.1303  [0.077; 0.194]   0.22  0.082  0.4754
+LightGBM all                                         897   0.9296  0.1023  [0.064; 0.156]   0.18  0.094  0.5410
+MLP struct                                      1 epochs   0.8686  0.0401  [0.029; 0.057]   0.06  0.066  0.4016
+MLP all                                         1 epochs   0.9024  0.0820  [0.051; 0.135]   0.17  0.070  0.4426
+Transformer embeddings + LogReg (text only)                0.8642  0.0250  [0.018; 0.035]   0.04  0.040  0.2705
+LightGBM struct + transformer embeddings             755   0.9389  0.1417  [0.093; 0.210]   0.23  0.112  0.5738
+CVSS base score                                            0.7661  0.0116  [0.009; 0.015]   0.03  0.008  0.0984
+
+=== Models on validation year ===
+                                             ROC-AUC  PR-AUC
+model                                                       
+LightGBM struct                               0.8993  0.1066
+LightGBM all                                  0.9013  0.1167
+MLP struct                                    0.8466  0.0686
+MLP all                                       0.8772  0.1001
+Transformer embeddings + LogReg (text only)   0.8511  0.0349
+LightGBM struct + transformer embeddings      0.9096  0.1302
+
+=== All paired bootstrap tests ===
+                                    comparison split  ΔPR-AUC         Δ 95% CI  p-value
+                 hybrid − structured (seed 42)   val   0.0100  [-0.032; 0.061]    0.682
+                 hybrid − structured (seed 42)  test  -0.0281  [-0.075; 0.017]    0.282
+   hybrid − structured (rank-average of seeds)   val   0.0100  [-0.032; 0.061]    0.682
+   hybrid − structured (rank-average of seeds)  test  -0.0281  [-0.075; 0.017]    0.282
+LightGBM struct + embeddings − LightGBM struct  test   0.0114  [-0.040; 0.070]    0.662
+                  MLP struct − LightGBM struct  test  -0.0902 [-0.149; -0.043]    0.001
+                        MLP all − LightGBM all  test  -0.0203  [-0.069; 0.024]    0.368
+
+Results: /content/results/revision_e3  (52.3 min)
